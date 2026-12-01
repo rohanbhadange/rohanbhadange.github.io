@@ -8,13 +8,15 @@ for (const project of recoveredProjects) {
     await expect(page.getByRole("heading", { level: 1, name: project.title, exact: true })).toBeVisible();
     const images = page.locator("main button img");
     await expect(images.first()).toBeVisible();
-    for (const image of await images.all()) {
-      const source = await image.getAttribute("src");
-      expect(source).toBeTruthy();
-      // The thumbnail sits inside an explicitly named expand button. Check the
-      // control that users navigate, since a decorative image may correctly
-      // have empty alt text when its parent supplies the accessible name.
-      await expect(image.locator("xpath=..")).toHaveAccessibleName(/Expand image: \S+/);
+    const gallery = await images.evaluateAll((items) => items.map((image) => ({
+      source: image.getAttribute("src"),
+      buttonLabel: image.closest("button")?.getAttribute("aria-label"),
+    })));
+    expect(gallery.length).toBeGreaterThan(0);
+    for (const image of gallery) {
+      expect(image.source).toBeTruthy();
+      // Validate the accessible control name from a stable DOM snapshot.
+      expect(image.buttonLabel).toMatch(/^Expand image: \S+/);
     }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
