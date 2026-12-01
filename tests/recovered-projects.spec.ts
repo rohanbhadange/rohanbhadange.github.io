@@ -11,7 +11,10 @@ for (const project of recoveredProjects) {
     for (const image of await images.all()) {
       const source = await image.getAttribute("src");
       expect(source).toBeTruthy();
-      await expect(image).toHaveAttribute("alt", /\S/);
+      // The thumbnail sits inside an explicitly named expand button. Check the
+      // control that users navigate, since a decorative image may correctly
+      // have empty alt text when its parent supplies the accessible name.
+      await expect(image.locator("xpath=..")).toHaveAccessibleName(/Expand image: \S+/);
     }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
