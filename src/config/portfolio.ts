@@ -293,7 +293,7 @@ export const portfolio = {
   hero: {
     eyebrow: "",
     headline: "Rohan Bhadange",
-    subheading: "Mechanical systems, robotics, and engineering analysis at Virginia Tech.",
+    subheading: "I study mechanical engineering and computer science at Virginia Tech. I like work that moves between CAD, code, analysis, and hardware.",
     primaryCta: "Explore RTX AVC + ISAME",
     secondaryCta: "About the engineer",
     model: {
@@ -369,10 +369,10 @@ export const portfolio = {
   },
   projects: {
     eyebrow: "Engineering Projects",
-    title: "Selected work across development, controls, simulation, and fabrication.",
-    intro: "A closer look at the systems, models, and hardware I have built—and the engineering decisions behind each one.",
+    title: "A few projects I've worked on.",
+    intro: "I like getting into the details: how a part fits, what the model says, and what it takes to make the whole system work.",
     previewTitle: "RTX AVC + ISAME",
-    previewIntro: "Mechanical integration, motion systems, enclosure design, and analysis—start with the two systems at the center of my work.",
+    previewIntro: "Two big mechanical projects: an autonomous drone for competition, and a printer designed for an experiment in space.",
     model: {
       modelUrl: "/models/scout-mini.glb",
       posterUrl: "/media/scout-poster.png",
@@ -909,7 +909,7 @@ export const portfolio = {
         phase: "Research",
         title: "Robotics Researcher",
         organization: "Virginia Tech Robotics Lab",
-        description: "Building perception and autonomy tools across terrain traversal, social perception, camera streaming, and navigation, and then testing them in simulation before they reach the field.",
+        description: "I work on perception and autonomy for robots moving through rough terrain and around people. I also work on camera streaming and try new ideas in simulation before taking them to the robot.",
         focus: ["Perception", "Autonomy", "Simulation"],
       },
       {
@@ -917,7 +917,7 @@ export const portfolio = {
         phase: "Industry",
         title: "Medtronic AI Engineering Intern",
         organization: "Medtronic",
-        description: "Designed and deployed supervisor-structured multi-agent AI systems with Databricks so company personnel could talk to and query data in natural language.",
+        description: "I built multi-agent tools at Databricks so people could ask questions about company data in plain language.",
         focus: ["Multi-Agent AI", "Databricks", "Natural Language Data"],
       },
       {
@@ -925,7 +925,7 @@ export const portfolio = {
         phase: "Research",
         title: "Air Force Office of Scientific Research (AFOSR)",
         organization: "AFOSR",
-        description: "Developed a RAG-based, high-accuracy semantic search system for compliance documents to support parts of manual policy review.",
+        description: "I built a semantic search tool for compliance documents to help with parts of the manual review process.",
         focus: ["RAG", "Semantic Search", "Compliance Documents"],
       },
       {
@@ -933,7 +933,7 @@ export const portfolio = {
         phase: "Education",
         title: "STEM Camp Counselor",
         organization: "STEM Camp",
-        description: "Staying active in inspiring a love for STEM in younger students by designing and implementing fun curricula.",
+        description: "I helped plan and teach hands-on STEM activities for younger students.",
         focus: ["Curriculum Design", "STEM Education", "Mentorship"],
       },
     ],

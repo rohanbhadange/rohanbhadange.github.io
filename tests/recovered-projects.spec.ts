@@ -46,9 +46,10 @@ test("project index discovers and opens the recovered work", async ({ page }) =>
 test("ISAME foregrounds motion systems, enclosure, and analysis evidence", async ({ page }) => {
   await page.goto("/projects/isame-camera-integration/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1, name: "ISAME Motion Systems and Enclosure" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Rails, screws, motors, and the moving stage share one package." })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Structure and enclosure geometry evolve together." })).toBeAttached();
-  await expect(page.getByRole("heading", { name: "Simulation plots are evidence of analysis, not hardware qualification." })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Rails, screws, and motors all have to fit around the stage." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The enclosure has to work with the machine inside it." })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "The print head brings the moving pieces together." })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "I used simulations to look at heat and structure." })).toBeAttached();
   await expect(page.locator("#motion-systems figure button img")).toHaveCount(2);
   await expect(page.locator("#analysis-evidence figure button img")).toHaveCount(3);
   await expect(page.locator("nav[aria-label='Project sections'] a[href='#enclosure-structure']")).toBeVisible();
