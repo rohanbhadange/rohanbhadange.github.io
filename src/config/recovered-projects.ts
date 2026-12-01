@@ -6,65 +6,77 @@ export const recoveredProjects: Project[] = [
     "title": "RTX AVC Drone Integration",
     "discipline": "Robotics / Mechanical Integration",
     "year": "2026",
-    "excerpt": "An evolving UAV packaging study connecting the frame, sensing, compute, power distribution, and gripper interfaces.",
-    "tags": [
-      "SolidWorks",
-      "UAV",
-      "Packaging",
-      "Design iteration"
-    ],
-    "imageUrl": "/projects/recovered/rtx-drone.webp",
-    "mediaAlt": "RTX AVC Drone Integration \u2014 project evidence",
+    "excerpt": "Mechanical packaging and subsystem integration for a university autonomous-vehicle competition platform, from full-aircraft CAD to a current prop-guard prototype.",
+    "tags": ["SolidWorks", "UAV", "Mechanical packaging", "Design iteration"],
+    "imageUrl": "/projects/flagships/rtx-platform-r31.webp",
+    "mediaFullUrl": "/projects/flagships/originals/rtx-platform-r31.webp",
+    "mediaAlt": "Isometric CAD view of the RTX AVC quadrotor platform with propeller guards and integrated subsystems",
+    "mediaCaption": "R3.1 full-platform reference assembly. Platform context; individual components have separate ownership and revision histories.",
     "mediaFit": "contain",
     "featured": true,
+    "featuredRank": 1,
+    "statusSummary": "R3.1 is the retained full-platform reference. Mechanical packaging iterations and a raised-rim guard are CAD work in progress; physical validation and flight qualification are not established.",
     "size": "standard",
-    "overviewHeading": "The project",
+    "overviewHeading": "Mechanical work in a team platform",
     "overview": [
-      "The RTX AVC drone project brings mechanical packaging and subsystem interfaces into one editable assembly. The work spans the frame, sensor placement, battery restraint, compute stack, and an internal power cassette.",
-      "The case study follows the current R3.2 packaging configuration and its preserved revisions. Manufacturer geometry and purchased electronics are integration references; the custom packaging is the design work."
+      "I work on mechanical packaging and custom hardware interfaces. R3.1 is a team-platform reference; custom arm geometry and the current guard interface are separate design work with their own checkpoints.",
+      "Manufacturer models and electronics show fit context. They are not presented as components I designed."
     ],
-    "analysisHeading": "Approach and current state",
+    "analysisHeading": "Current state",
     "analysis": [
-      "The assembly uses configuration-specific parts and mates so a new integration can be compared with a preserved baseline. The latest reviewed checkpoint installs the internal power cassette while retaining the earlier configuration.",
-      "This is an engineering CAD prototype. Physical retention, full-aircraft mass and center of gravity, thermal behavior, vibration, wiring access, and flight qualification remain open."
+      "Saved assembly exports make packaging and module interfaces inspectable across retained design checkpoints. The current guard remains a geometry prototype, not a tested flight part.",
+      "Physical retention, full-aircraft mass and center of gravity, thermal behavior, vibration, wiring access, and flight qualification remain open."
     ],
     "storySections": [
       {
-        "eyebrow": "Integration",
-        "title": "A power cassette gives the electronics a defined place.",
+        "id": "platform-integration",
+        "eyebrow": "Platform integration",
+        "title": "A full assembly makes packaging tradeoffs visible.",
         "body": [
-          "The cassette groups the power distribution board, regulator, motor controller, and UBEC around a shared mounting structure. Three frame-datum mates locate the module, while configuration-specific changes preserve the previous layout.",
-          "The recorded reopen check verified the saved main assembly and module placement. That check establishes persistence of the modeled integration; it does not establish completed aircraft packaging."
+          "The quadrotor assembly anchors component work in the real frame, arm, and guard envelope. A standalone carrier candidate shows a mechanical support structure at component scale.",
+          "These images document CAD integration. They do not establish completed aircraft packaging or flight performance."
         ],
-        "figure": {
-          "src": "/projects/recovered/rtx-power-layout.webp",
-          "alt": "Top view of the current drone power-cassette integration",
-          "caption": "C122 CAD checkpoint. Some electronics and retention hardware are approximations.",
-          "fit": "contain"
-        },
-        "figureSide": "left",
-        "technicalDetails": [
-          {
-            "label": "Frame gap",
-            "value": "75 mm"
-          },
-          {
-            "label": "Current state",
-            "value": "R3.2 power cassette \u2014 work in progress"
-          }
-        ]
+        "figures": [
+          { "src": "/projects/flagships/rtx-platform-readable-structure.webp", "alt": "Readable structural CAD export of the full RTX AVC quadrotor", "caption": "R3.1 platform assembly: frame, arms, landing structure, and guards provide team-system context.", "fit": "contain" },
+          { "src": "/projects/flagships/rtx-carrier-c162.webp", "fullSrc": "/projects/flagships/originals/rtx-carrier-c162.webp", "alt": "Standalone CAD view of the RTX mechanical carrier candidate with mounting posts and crossmembers", "caption": "C162 carrier candidate: mechanical support structure shown apart from the aircraft assembly.", "fit": "contain" }
+        ],
+        "figureLayout": "gallery"
       },
       {
-        "eyebrow": "Design process",
-        "title": "Keep alternatives traceable.",
+        "id": "mechanical-detail",
+        "eyebrow": "Mechanical detail",
+        "title": "Design the interfaces people need to reach.",
         "body": [
-          "The retained frame checkpoints, component sources, and change logs make it possible to trace a packaging decision back to its geometry and constraints. Suppressed alternatives remain available for comparison.",
-          "Next steps include closing compute fastening, cable and connector access, battery retention, interference checks, and the measured mass budget before physical qualification."
+          "The sensor service mount is a small but consequential interface: the model exposes the attachment geometry and how the sensor sits relative to the structure.",
+          "My custom arm geometry is part of the mechanical work. Retained exports help explain component placement and evolving packaging without presenting one isolated view as a finished aircraft."
+        ],
+        "figures": [
+          { "src": "/projects/flagships/rtx-sensor-mount-c222.webp", "fullSrc": "/projects/flagships/originals/rtx-sensor-mount-c222.webp", "alt": "Detailed CAD view of a D455 sensor service mount and its attachment features", "caption": "C222 service-mount detail: mechanical interface study in CAD.", "fit": "contain" },
+          { "src": "/projects/flagships/rtx-custom-arm-r36.webp", "fullSrc": "/projects/flagships/originals/rtx-custom-arm-r36.webp", "alt": "Custom curved arm geometry from the RTX AVC mechanical design study", "caption": "R36 arm geometry study: custom CAD shape, without structural or flight validation implied.", "fit": "contain" }
+        ],
+        "figureLayout": "gallery"
+      },
+      {
+        "id": "guard-iteration",
+        "eyebrow": "Current prototype: CAD",
+        "title": "A raised-rim guard is still a design study.",
+        "body": [
+          "The current guard model has a relieved central rim with end webs and spoke braces. Its retained CAD checkpoints make the geometry inspectable while the interface remains provisional.",
+          "No slicer-ready STL or physical test is established. Propeller motion and clearance, print orientation, fasteners, interference, coverage interpretation, and impact or fatigue behavior remain open."
+        ],
+        "figures": [
+          { "src": "/projects/flagships/rtx-guard-prototype.webp", "fullSrc": "/projects/flagships/originals/rtx-guard-prototype.webp", "alt": "Isometric CAD export of the current raised-rim propeller guard prototype", "caption": "Stage 2 raised-rim guard: geometry-only export; not print-qualified.", "fit": "contain" },
+          { "src": "/projects/flagships/rtx-guard-earlier-r34.webp", "fullSrc": "/projects/flagships/originals/rtx-guard-earlier-r34.webp", "alt": "Earlier segmented propeller guard candidate in CAD", "caption": "Earlier R34 segmented-guard candidate: preserved design-history CAD, not a tested flight configuration.", "fit": "contain" },
+          { "src": "/projects/flagships/rtx-guard-layout-d40.webp", "alt": "Plan view schematic of the nominal four-arm guard layout and static rotor envelopes", "caption": "D40 nominal plan: static geometry concept only; no physical blade, sensor, wire, load, or safety validation shown.", "fit": "contain" }
+        ],
+        "figureLayout": "gallery",
+        "technicalDetails": [
+          { "label": "Current checkpoint", "value": "Stage 2 CAD prototype" },
+          { "label": "Physical validation", "value": "Not established" }
         ]
       }
     ],
-    "figures": [],
-    "featuredRank": 2
+    "figures": []
   },
   {
     "order": 9,
@@ -141,78 +153,92 @@ export const recoveredProjects: Project[] = [
     "title": "ISAME Motion Systems and Enclosure",
     "discipline": "Mechanical Systems / Motion / Enclosure Design",
     "year": "2026",
-    "excerpt": "Mechanical-system development for ISAME, with primary focus on motion systems and enclosure design, alongside base-plate, mounting, and camera integration work.",
-    "tags": [
-      "SolidWorks",
-      "Motion systems",
-      "Enclosure design",
-      "Mechanical integration"
-    ],
-    "imageUrl": "/projects/recovered/isame-corner-bracket.webp",
-    "mediaAlt": "Camera bracket developed as one part of the wider ISAME mechanical-system work",
+    "excerpt": "Mechanical development for an in-space additive-manufacturing experiment: motion-system architecture, enclosure structure, interfaces, and thermal/structural analysis.",
+    "tags": ["SolidWorks", "Motion systems", "Enclosure design", "ANSYS"],
+    "imageUrl": "/projects/flagships/isame-motion-xy-2026-10.webp",
+    "mediaAlt": "CAD assembly of ISAME X-Y motion rails, motors, lead screws, and central build hardware",
+    "mediaCaption": "Motion-system design-review CAD: one view of the wider printer assembly.",
     "mediaFit": "contain",
     "featured": true,
+    "featuredRank": 2,
+    "statusSummary": "Mechanical design and analysis are in development. Available evidence shows CAD and simulation; flight qualification and physical validation are not established.",
     "size": "standard",
-    "overviewHeading": "The project",
+    "overviewHeading": "A printer designed for a constrained environment",
     "overview": [
-      "My ISAME work spans the mechanical system, with primary focus on motion systems and enclosure design. The work also includes base-plate concepts, structural interfaces, mounting hardware, and camera integration.",
-      "The project connects moving hardware with the structure and enclosure around it. The camera bracket shown here is one component within that broader system."
+      "ISAME is a team effort developing an additive-manufacturing experiment for the International Space Station. My mechanical work centers on motion systems and enclosure design, including structural interfaces and mounting details.",
+      "The figures show review-stage CAD and analysis. They do not establish flight qualification, launch, or physical validation."
     ],
-    "analysisHeading": "Approach and current state",
+    "analysisHeading": "Mechanical integration and analysis",
     "analysis": [
-      "I consider how motion-system interfaces, structural framing, enclosure geometry, and supporting hardware fit together, including assembly access, packaging, and serviceability.",
-      "Detailed checks are tied to specific component revisions. The camera-mount geometry and fit checks below describe that subsystem; they do not establish whole-machine motion performance or enclosure qualification."
+      "The design reviews connect rails, lead screws, motors, support plates, and enclosure framing into a packaged machine. Separate ANSYS images document thermal and static-structural studies.",
+      "The review materials do not by themselves establish solver inputs, requirements compliance, hardware performance, or flight qualification."
     ],
     "storySections": [
       {
-        "eyebrow": "Motion systems",
-        "title": "Motion systems within the mechanical assembly.",
+        "id": "motion-systems",
+        "eyebrow": "Motion systems: October design review",
+        "title": "Rails, screws, motors, and the moving stage share one package.",
         "body": [
-          "Motion-system work is a primary part of my contribution to ISAME. It is considered together with the structure and enclosure, rather than as an isolated mechanism.",
-          "The mechanical layout brings moving hardware, supports, base-plate interfaces, and surrounding components into a shared assembly context."
-        ]
-      },
-      {
-        "eyebrow": "Enclosure design",
-        "title": "An enclosure that works with the system inside it.",
-        "body": [
-          "Enclosure work connects the frame and base to mounting, access, and packaging needs. These interfaces affect how the system is assembled, serviced, and integrated.",
-          "Camera mounts are one example of that broader integration work: their placement depends on the rail geometry, surrounding hardware, cable access, and the region being observed."
-        ]
-      },
-      {
-        "eyebrow": "Measured interfaces",
-        "title": "The bracket follows the hardware.",
-        "body": [
-          "The optical bracket uses a 28.8 mm square camera-hole pattern and a 2 mm sheet thickness. Its single 35-degree bend establishes an optical-axis direction 55 degrees below horizontal in the selected mounting arrangement.",
-          "The fabrication notes preserve hole sizes, edge ligaments, the proposed 8 mm standoff gap, and the distinction between the older and newer enclosure geometry. These values describe the optical-mount revision, not every subsequent bracket."
+          "This design-review view brings the X-Y motion hardware into one assembly: linear rails, lead screws, motor interfaces, and central moving hardware. The companion Z-axis view makes the vertical-stage interfaces easier to inspect.",
+          "My work focuses on how these motion systems fit the supporting structure and enclosure; these review images are design artifacts, not proof of tested travel or positioning accuracy."
         ],
+        "figures": [
+          { "src": "/projects/flagships/isame-motion-xy-2026-10.webp", "alt": "Isometric CAD of the ISAME X-Y stage with two rails, lead screws, motors, and central carriage", "caption": "X-Y assembly: design-review CAD shows the paired drive and support layout.", "fit": "contain" },
+          { "src": "/projects/flagships/isame-motion-z-2026-10.webp", "fullSrc": "/projects/flagships/originals/isame-motion-z-2026-10.webp", "alt": "Orthographic CAD view of the ISAME Z motion-stage assembly", "caption": "Z-axis assembly: orthographic view exposes the stage and component interfaces.", "fit": "contain" }
+        ],
+        "figureLayout": "gallery"
+      },
+      {
+        "id": "enclosure-structure",
+        "eyebrow": "Enclosure: October design review",
+        "title": "Structure and enclosure geometry evolve together.",
+        "body": [
+          "The enclosure review shows the framing and base as a mechanical system around the internal hardware. A second assembly view captures the sheet/plate and corner-mount architecture from a different revision context.",
+          "These are design-review CAD images. They communicate packaging intent and interfaces, not a completed manufactured enclosure."
+        ],
+        "figures": [
+          { "src": "/projects/flagships/isame-enclosure-frame-2026-10.webp", "fullSrc": "/projects/flagships/originals/isame-enclosure-frame-2026-10.webp", "alt": "Isometric CAD of the ISAME enclosure frame and base plate", "caption": "Enclosure frame study: structural extrusion and base-plate arrangement.", "fit": "contain" },
+          { "src": "/projects/flagships/isame-enclosure-plates-2026-10.webp", "alt": "CAD enclosure and plate assembly with side panels, top bracing, and corner interfaces", "caption": "Enclosure and plate revision: mounting and panel geometry in assembly context.", "fit": "contain" },
+          { "src": "/projects/flagships/isame-baseplate-exploded-2026-10.webp", "alt": "Exploded CAD view of layered ISAME base plates and support rails", "caption": "Base-plate stack: separated CAD components expose the layered support interfaces.", "fit": "contain" }
+        ],
+        "figureLayout": "gallery"
+      },
+      {
+        "id": "analysis-evidence",
+        "eyebrow": "Engineering analysis: team evidence",
+        "title": "Simulation plots are evidence of analysis, not hardware qualification.",
+        "body": [
+          "The thermal pair shows ANSYS steady-state temperature results for two heat-bed configurations. The displayed maxima differ slightly, but the retained evidence does not establish a controlled comparative setup or a validated thermal conclusion.",
+          "A separate static-structural enclosure plot shows a deformation result from an April study. Solver setup and boundary-condition details should accompany any deeper interpretation."
+        ],
+        "figures": [
+          { "src": "/projects/flagships/isame-thermal-no-insulator-2026-11.webp", "alt": "ANSYS steady-state thermal result for the ISAME heat bed without insulation", "caption": "Heat bed without insulation: ANSYS steady-state result, 13 Nov 2026; displayed maximum 353.66 deg C.", "fit": "contain" },
+          { "src": "/projects/flagships/isame-thermal-insulator-2026-11.webp", "alt": "ANSYS steady-state thermal result for the ISAME heat bed with insulation", "caption": "Heat bed with insulation: ANSYS steady-state result, 13 Nov 2026; displayed maximum 358.87 deg C. Comparison conditions are not established here.", "fit": "contain" },
+          { "src": "/projects/flagships/isame-enclosure-structural-static-2026-04.webp", "alt": "ANSYS static-structural total-deformation result on an ISAME enclosure component", "caption": "Enclosure static-structural result: 28 Apr 2026, displayed maximum deformation 0.000084931 m; setup details not shown.", "fit": "contain" }
+        ],
+        "figureLayout": "gallery",
         "technicalDetails": [
-          {
-            "label": "Optical mount material",
-            "value": "5052-H32 aluminum"
-          },
-          {
-            "label": "Sheet thickness",
-            "value": "2 mm"
-          },
-          {
-            "label": "Camera hole pattern",
-            "value": "28.8 \u00d7 28.8 mm"
-          }
+          { "label": "Thermal studies", "value": "ANSYS steady-state results: 13 Nov 2026" },
+          { "label": "Structural study", "value": "ANSYS static structural: 28 Apr 2026" },
+          { "label": "Validation status", "value": "Simulation evidence only" }
         ]
       },
       {
-        "eyebrow": "Integration",
-        "title": "A clear CAD view is only one checkpoint.",
+        "id": "integration-details",
+        "eyebrow": "Integration details",
+        "title": "Lighting and camera mounts support the mechanical system.",
         "body": [
-          "Zero intersection in the checked camera/rail placement supported the proposed fit. It did not establish lens coverage or clearance throughout printer motion.",
-          "The archive retains the camera models, enclosure references, native bracket, corner-mount revision, and verification notes so those remaining checks can use the correct source geometry."
-        ]
+          "Lighting placement shows how another subsystem is packaged around the printer volume. Camera integration is one supporting mechanical interface among the broader motion and enclosure work.",
+          "Neither view establishes complete optical coverage or clearance across the full motion envelope."
+        ],
+        "figures": [
+          { "src": "/projects/flagships/isame-lighting-layout-2026-10.webp", "alt": "ISAME enclosure CAD showing four proposed lighting positions and the print bed", "caption": "Lighting layout concept: review CAD, with illumination directions shown schematically.", "fit": "contain" },
+          { "src": "/projects/recovered/isame-corner-bracket.webp", "alt": "CAD rendering of an ISAME camera corner bracket", "caption": "Camera corner mount: one supporting integration detail, not the scope of the project.", "fit": "contain" }
+        ],
+        "figureLayout": "gallery"
       }
     ],
-    "figures": [],
-    "featuredRank": 1
+    "figures": []
   },
   {
     "order": 11,

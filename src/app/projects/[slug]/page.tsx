@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+/* eslint-disable @next/next/no-html-link-for-pages -- Force stable full-document navigation for static GitHub Pages routes. */
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProjectCollection, ProjectMetricStrip, ProjectStorySections } from "@/components/project-case-study-details";
+import { ExpandableImage } from "@/components/expandable-image";
 import { ProjectFigureGallery } from "@/components/project-figure-gallery";
 import { ProjectMedia } from "@/components/project-media";
 import { ScoutExplodedAssembly } from "@/components/scout-exploded-assembly";
@@ -45,7 +45,7 @@ function ProjectIntroSection({ heading, paragraphs, media }: { heading: string; 
                 <source src={media.src} type="video/mp4" />
               </video>
             ) : (
-              <Image src={media.src} alt={media.alt} fill sizes="(max-width: 1024px) 100vw, 48vw" className="object-contain p-5" />
+              <ExpandableImage src={media.src} alt={media.alt} caption={media.caption} sizes="(max-width: 1024px) 100vw, 48vw" imageClassName="object-contain p-5" />
             )}
           </div>
           <figcaption className="border-t border-zinc-700 bg-zinc-950 px-4 py-3 text-xs leading-5 text-zinc-500">{media.caption}</figcaption>
@@ -61,6 +61,26 @@ function ProjectIntroSection({ heading, paragraphs, media }: { heading: string; 
   );
 }
 
+function ProjectSectionNav({ project }: { project: ReturnType<typeof getProject> }) {
+  if (!project?.featured || !project.storySections?.length) return null;
+  const links = [
+    { href: "#project-overview", label: "Overview" },
+    ...project.storySections.filter((section) => section.id).map((section) => ({ href: `#${section.id}`, label: section.eyebrow })),
+  ];
+  return (
+    <nav aria-label="Project sections" className="sticky top-0 z-40 border-b border-zinc-800 bg-zinc-950/95 shadow-lg shadow-black/20 backdrop-blur-xl">
+      <div className="container-shell flex gap-2 overflow-x-auto py-3">
+        <a href="/projects/" className="focus-ring shrink-0 rounded-full border border-cyan-900/80 bg-cyan-950/35 px-4 py-2 text-sm text-cyan-100 transition hover:border-cyan-300/60 hover:text-white">All projects</a>
+        {links.map((link) => (
+          <a key={link.href} href={link.href} className="focus-ring shrink-0 rounded-full border border-zinc-700 px-4 py-2 text-sm text-zinc-300 transition hover:border-cyan-300/60 hover:text-white">
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const project = getProject((await params).slug);
   if (!project) notFound();
@@ -73,17 +93,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <main id="main-content">
-      <header className="border-b border-zinc-800 pt-24">
+      <header id="project-overview" className="scroll-mt-24 border-b border-zinc-800 pt-24">
         <div className="container-shell">
-          <Link href={`/projects/#project-${project.slug}`} className="focus-ring inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-zinc-50">
+          <a href={`/projects/#project-${project.slug}`} className="focus-ring inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-zinc-50">
             <ArrowLeft size={16} />
             {portfolio.labels.backToProjects}
-          </Link>
+          </a>
           <div className={`grid gap-10 py-16 ${project.headerImage ? "lg:grid-cols-[.92fr_.72fr] lg:items-center" : "lg:grid-cols-[1fr_.46fr] lg:items-end"}`}>
             <div>
               <p className="eyebrow">{project.discipline}</p>
               <h1 className="display-title">{project.title}</h1>
               <p className="body-copy mt-7 max-w-3xl">{project.excerpt}</p>
+              {project.statusSummary ? (
+                <p className="mt-6 inline-flex max-w-3xl rounded-xl border border-cyan-900/70 bg-cyan-950/30 px-4 py-3 text-sm leading-6 text-cyan-50">
+                  {project.statusSummary}
+                </p>
+              ) : null}
               {project.headerImage ? (
                 <div className="mt-8 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
@@ -97,9 +122,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             {project.headerImage ? (
               <figure className="overflow-hidden rounded-[24px] border border-zinc-700 bg-zinc-900">
                 <div className="relative aspect-[4/3]">
-                  <Image src={project.headerImage.src} alt={project.headerImage.alt} fill priority sizes="(max-width: 1024px) 100vw, 44vw" className="object-cover" />
+                  <ExpandableImage src={project.headerImage.src} fullSrc={project.headerImage.fullSrc} alt={project.headerImage.alt} caption={project.headerImage.caption} priority sizes="(max-width: 1024px) 100vw, 44vw" imageClassName="object-contain p-4" />
                 </div>
-                <figcaption className="flex flex-wrap items-center gap-x-2 border-t border-zinc-700 bg-zinc-950 px-4 py-3 text-xs text-zinc-500">
+                <figcaption className="flex flex-wrap items-center gap-x-2 border-t border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-zinc-300">
                   <span>{project.headerImage.caption}</span>
                   {project.headerImage.creditUrl ? <a href={project.headerImage.creditUrl} className="text-zinc-400 underline decoration-zinc-700 underline-offset-4">Source</a> : null}
                   {project.headerImage.licenseUrl ? <a href={project.headerImage.licenseUrl} className="text-zinc-400 underline decoration-zinc-700 underline-offset-4">License</a> : null}
@@ -118,10 +143,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       </header>
 
+      <ProjectSectionNav project={project} />
+
       {!project.explodedView && !project.headerImage ? (
         <div data-testid="standard-project-media" className="container-shell pt-8">
           <div className="overflow-hidden rounded-[28px] border border-zinc-700 bg-zinc-900 shadow-2xl shadow-zinc-950/40">
-            <ProjectMedia project={project} priority className="aspect-[16/9]" />
+            <ProjectMedia project={project} priority expandable className="aspect-[16/9]" />
           </div>
         </div>
       ) : null}

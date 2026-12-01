@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Mail, PanelsTopLeft, UserRound } from "lucide-react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
-import { portfolio, type IconKey } from "@/config/portfolio";
+import { getProject, portfolio, type IconKey } from "@/config/portfolio";
 
 const icons = { home: Home, user: UserRound, projects: PanelsTopLeft, mail: Mail } satisfies Partial<Record<IconKey, typeof Home>>;
 
@@ -31,6 +31,9 @@ function DockLink({ item, active, mouseX }: { item: (typeof portfolio.navigation
 export function FloatingDock() {
   const pathname = usePathname();
   const mouseX = useMotionValue(Infinity);
+  const projectSlug = pathname.startsWith("/projects/") ? pathname.split("/")[2] : undefined;
+  const project = projectSlug ? getProject(projectSlug) : undefined;
+  if (project?.featured && project.storySections?.length) return null;
   return (
     <nav aria-label="Primary navigation" className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 sm:bottom-6">
       <motion.div onMouseMove={(event) => mouseX.set(event.clientX)} onMouseLeave={() => mouseX.set(Infinity)} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5, delay: .25 }} className="flex h-[60px] items-end gap-1 rounded-2xl border border-zinc-700/80 bg-zinc-900/88 p-2 shadow-2xl shadow-black/40 backdrop-blur-xl sm:rounded-[22px]">

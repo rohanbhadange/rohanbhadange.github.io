@@ -53,6 +53,7 @@ export interface MasonryImage {
 
 export interface ProjectFigure {
   src: string;
+  fullSrc?: string;
   alt: string;
   caption: string;
   fit?: "cover" | "contain";
@@ -67,11 +68,14 @@ export interface ProjectMetric {
 }
 
 export interface ProjectStorySection {
+  id?: string;
   eyebrow: string;
   title: string;
   body: string[];
   figure?: ProjectFigure;
+  figures?: ProjectFigure[];
   figureSide?: "left" | "right";
+  figureLayout?: "split" | "wide" | "gallery";
   equations?: { label: string; expression: string }[];
   technicalDetails?: { label: string; value: string }[];
 }
@@ -134,12 +138,15 @@ export interface Project {
   discipline: string;
   year: string;
   excerpt: string;
+  statusSummary?: string;
   tags: string[];
   imageUrl: string;
+  mediaFullUrl?: string;
   videoUrl?: string;
   vimeoUrl?: string;
   posterUrl?: string;
   mediaAlt: string;
+  mediaCaption?: string;
   mediaFit?: "cover" | "contain";
   featured: boolean;
   featuredRank?: number;
@@ -286,8 +293,8 @@ export const portfolio = {
   hero: {
     eyebrow: "",
     headline: "Rohan Bhadange",
-    subheading: "Thanks for checking out my portfolio. Whether you're a recruiter, fellow engineer, friend, or stranger, I hope you enjoy.",
-    primaryCta: "Explore projects",
+    subheading: "Mechanical systems, robotics, and engineering analysis at Virginia Tech.",
+    primaryCta: "Explore RTX AVC + ISAME",
     secondaryCta: "About the engineer",
     model: {
       modelUrl: "/models/humanoid-clean.glb",
@@ -364,8 +371,8 @@ export const portfolio = {
     eyebrow: "Engineering Projects",
     title: "Selected work across development, controls, simulation, and fabrication.",
     intro: "A closer look at the systems, models, and hardware I have built—and the engineering decisions behind each one.",
-    previewTitle: "Selected work",
-    previewIntro: "",
+    previewTitle: "RTX AVC + ISAME",
+    previewIntro: "Mechanical integration, motion systems, enclosure design, and analysis—start with the two systems at the center of my work.",
     model: {
       modelUrl: "/models/scout-mini.glb",
       posterUrl: "/media/scout-poster.png",
@@ -439,7 +446,7 @@ export const portfolio = {
         imageUrl: "/media/scout-poster.png",
         posterUrl: "/media/scout-poster.png",
         mediaAlt: "Scout autonomous robotic platform",
-        featured: true, featuredRank: 3,
+        featured: false,
         size: "standard",
         overviewHeading: "Social perception",
         overview: [

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import type { ProjectCollectionItem, ProjectMetric, ProjectStorySection } from "@/config/portfolio";
+import { ExpandableImage } from "./expandable-image";
 
 function TechnicalEvidence({ section }: { section: ProjectStorySection }) {
   if (!section.equations?.length && !section.technicalDetails?.length) return null;
@@ -50,22 +50,26 @@ export function ProjectStorySections({ sections }: { sections: ProjectStorySecti
   return (
     <div className="border-b border-zinc-800">
       {sections.map((section, index) => (
-        <section key={`${section.eyebrow}-${section.title}`} className={index > 0 ? "border-t border-zinc-800" : ""}>
-          {section.figure ? (
-            <div className="container-shell grid gap-10 py-20 sm:py-24 lg:grid-cols-[.92fr_1.08fr] lg:items-start lg:gap-16">
-              <figure className={`overflow-hidden rounded-[24px] border border-zinc-700 bg-zinc-100 ${section.figureSide === "left" ? "lg:order-1" : "lg:order-2"}`}>
-                <div className="relative aspect-[4/3]">
-                  <Image src={section.figure.src} alt={section.figure.alt} fill sizes="(max-width: 1024px) 100vw, 48vw" className="object-contain p-4 sm:p-6" />
-                </div>
-                <figcaption className="border-t border-zinc-700 bg-zinc-950 px-4 py-3 text-xs leading-5 text-zinc-500">{section.figure.caption}</figcaption>
-              </figure>
-              <div className={section.figureSide === "left" ? "lg:order-2" : "lg:order-1"}>
+        <section id={section.id} key={`${section.eyebrow}-${section.title}`} className={`scroll-mt-28 ${index > 0 ? "border-t border-zinc-800" : ""}`}>
+          {(section.figure || section.figures?.length) ? (
+            <div className={`container-shell gap-10 py-16 sm:py-20 ${section.figureLayout === "wide" || section.figureLayout === "gallery" || (section.figures?.length ?? 0) > 1 ? "flex flex-col" : "grid lg:grid-cols-[.92fr_1.08fr] lg:items-start lg:gap-16"}`}>
+              <div className={section.figureLayout === "wide" || section.figureLayout === "gallery" || (section.figures?.length ?? 0) > 1 ? "max-w-3xl" : section.figureSide === "left" ? "lg:order-2" : "lg:order-1"}>
                 <p className="eyebrow">{section.eyebrow}</p>
                 <h2 className="mt-5 max-w-3xl text-3xl font-medium tracking-[-.04em] text-zinc-50 sm:text-4xl">{section.title}</h2>
                 <div className="mt-7 max-w-3xl space-y-5">
                   {section.body.map((paragraph) => <p key={paragraph} className="body-copy">{paragraph}</p>)}
                 </div>
                 <TechnicalEvidence section={section} />
+              </div>
+              <div className={`grid gap-5 ${section.figureLayout === "gallery" || (section.figures?.length ?? 0) > 1 ? "md:grid-cols-2" : "grid-cols-1"} ${section.figureLayout === "wide" || section.figureLayout === "gallery" || (section.figures?.length ?? 0) > 1 ? "w-full" : section.figureSide === "left" ? "lg:order-1" : "lg:order-2"}`}>
+                {(section.figures ?? (section.figure ? [section.figure] : [])).map((figure) => (
+                  <figure key={figure.src} className={`overflow-hidden rounded-[24px] border border-zinc-700 ${figure.fit === "contain" ? "bg-zinc-100" : "bg-zinc-900"}`}>
+                    <div className={`relative ${section.figureLayout === "wide" && (section.figures?.length ?? 0) < 2 ? "aspect-[16/9]" : "aspect-[4/3]"}`}>
+                    <ExpandableImage src={figure.src} fullSrc={figure.fullSrc} alt={figure.alt} caption={figure.caption} sizes="(max-width: 768px) 100vw, 50vw" imageClassName={figure.fit === "contain" ? "object-contain p-4 sm:p-6" : "object-cover"} />
+                    </div>
+                    <figcaption className="border-t border-zinc-700 bg-zinc-950 px-4 py-3 text-sm leading-6 text-zinc-300">{figure.caption}</figcaption>
+                  </figure>
+                ))}
               </div>
             </div>
           ) : (
@@ -115,13 +119,7 @@ function CollectionChapter({ item, index }: { item: ProjectCollectionItem; index
           {item.figures.map((figure, figureIndex) => (
             <figure key={figure.src} className={`overflow-hidden rounded-[24px] border border-zinc-700 ${figure.fit === "contain" ? "bg-zinc-100" : "bg-zinc-900"}`}>
               <div className="relative aspect-[4/3]">
-                <Image
-                  src={figure.src}
-                  alt={figure.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className={figure.fit === "contain" ? "object-contain p-4 sm:p-7" : "object-contain p-2"}
-                />
+                <ExpandableImage src={figure.src} fullSrc={figure.fullSrc} alt={figure.alt} caption={figure.caption} sizes="(max-width: 1024px) 100vw, 58vw" imageClassName={figure.fit === "contain" ? "object-contain p-4 sm:p-7" : "object-contain p-2"} />
               </div>
               <figcaption className="flex items-center justify-between gap-6 border-t border-zinc-700 bg-zinc-950 px-4 py-3 font-mono text-[9px] uppercase tracking-[.13em] text-zinc-400">
                 <span>{figure.caption}</span>
