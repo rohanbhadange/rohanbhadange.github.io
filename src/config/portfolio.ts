@@ -166,6 +166,7 @@ export interface Project {
   collectionItems?: ProjectCollectionItem[];
   headerImage?: ProjectFigure;
   hideIntroSections?: boolean;
+  storyLayout?: "editorial";
   explodedView?: ExplodedViewConfig;
   schematic?: SchematicConfig;
 }

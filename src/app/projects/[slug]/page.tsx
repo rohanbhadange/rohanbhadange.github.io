@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className={`grid gap-10 py-16 ${project.headerImage ? "lg:grid-cols-[.92fr_.72fr] lg:items-center" : "lg:grid-cols-[1fr_.46fr] lg:items-end"}`}>
             <div>
               <p className="eyebrow">{project.discipline}</p>
-              <h1 className="display-title">{project.title}</h1>
+              <h1 className={project.storyLayout ? "mt-4 text-4xl font-medium leading-tight tracking-[-.045em] sm:text-5xl" : "display-title"}>{project.title}</h1>
               <p className="body-copy mt-7 max-w-3xl">{project.excerpt}</p>
               {project.statusSummary ? (
                 <p className="mt-6 inline-flex max-w-3xl rounded-xl border border-cyan-900/70 bg-cyan-950/30 px-4 py-3 text-sm leading-6 text-cyan-50">
@@ -171,7 +171,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         )
       ) : null}
 
-      {project.storySections?.length ? <ProjectStorySections sections={project.storySections} /> : null}
+      {project.storySections?.length ? <ProjectStorySections sections={project.storySections} editorial={project.storyLayout === "editorial"} /> : null}
       {project.collectionItems?.length ? <ProjectCollection items={project.collectionItems} /> : null}
       {project.schematic ? <TechnicalSchematic config={project.schematic} /> : null}
 

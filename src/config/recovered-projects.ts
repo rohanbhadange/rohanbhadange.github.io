@@ -7,7 +7,12 @@ export const recoveredProjects: Project[] = [
     "discipline": "Robotics / Mechanical Integration",
     "year": "2026",
     "excerpt": "On our competition drone, I work on custom mechanical geometry and the interfaces that help the team's hardware fit together.",
-    "tags": ["SolidWorks", "UAV", "Mechanical packaging", "Design iteration"],
+    "tags": [
+      "SolidWorks",
+      "UAV",
+      "Mechanical packaging",
+      "Design iteration"
+    ],
     "imageUrl": "/projects/flagships/rtx-platform-r31.webp",
     "mediaFullUrl": "/projects/flagships/originals/rtx-platform-r31.webp",
     "mediaAlt": "Isometric CAD view of the RTX AVC quadrotor platform with propeller guards and integrated subsystems",
@@ -30,13 +35,24 @@ export const recoveredProjects: Project[] = [
       {
         "id": "platform-integration",
         "eyebrow": "Platform integration",
-        "title": "I use the full assembly to see what has to fit.",
+        "title": "Start with the whole aircraft.",
         "body": [
-          "I start with the full quadrotor so each component sits in the context of the frame, arms, and guard envelope. The carrier study then lets me zoom in on a support structure without losing the bigger picture."
+          "The frame, guards, electronics, and sensors share the same space. I work on custom arm geometry and mechanical interfaces within the team's assembly. The carrier study isolates the support structure and its mounting interfaces."
         ],
         "figures": [
-          { "src": "/projects/flagships/rtx-platform-readable-structure.webp", "alt": "Readable structural CAD export of the full RTX AVC quadrotor", "caption": "Full-platform CAD: the team's frame, arms, landing structure, and guards set the packaging envelope.", "fit": "contain" },
-          { "src": "/projects/flagships/rtx-carrier-c162.webp", "fullSrc": "/projects/flagships/originals/rtx-carrier-c162.webp", "alt": "Standalone CAD view of the RTX mechanical carrier candidate with mounting posts and crossmembers", "caption": "C162 carrier candidate: mechanical support structure shown apart from the aircraft assembly.", "fit": "contain" }
+          {
+            "src": "/projects/flagships/rtx-platform-readable-structure.webp",
+            "alt": "Readable structural CAD export of the full RTX AVC quadrotor",
+            "caption": "Full-platform CAD: the team's frame, arms, landing structure, and guards set the packaging envelope.",
+            "fit": "contain"
+          },
+          {
+            "src": "/projects/flagships/rtx-carrier-c162.webp",
+            "fullSrc": "/projects/flagships/originals/rtx-carrier-c162.webp",
+            "alt": "Standalone CAD view of the RTX mechanical carrier candidate with mounting posts and crossmembers",
+            "caption": "C162 carrier candidate: mechanical support structure shown apart from the aircraft assembly.",
+            "fit": "contain"
+          }
         ],
         "figureLayout": "gallery"
       },
@@ -48,27 +64,73 @@ export const recoveredProjects: Project[] = [
           "The D455 service mount is one of the interfaces I worked through: it has to attach to the structure and leave the sensor in a useful position. My custom arm geometry is another piece of the same packaging problem."
         ],
         "figures": [
-          { "src": "/projects/flagships/rtx-sensor-mount-c222.webp", "fullSrc": "/projects/flagships/originals/rtx-sensor-mount-c222.webp", "alt": "Detailed CAD view of a D455 sensor service mount and its attachment features", "caption": "C222 service mount: the sensor and its attachment features in one view.", "fit": "contain" },
-          { "src": "/projects/flagships/rtx-custom-arm-r36.webp", "fullSrc": "/projects/flagships/originals/rtx-custom-arm-r36.webp", "alt": "Custom curved arm geometry from the RTX AVC mechanical design study", "caption": "R36: a custom arm geometry study developed for the platform.", "fit": "contain" }
+          {
+            "src": "/projects/flagships/rtx-sensor-mount-c222.webp",
+            "fullSrc": "/projects/flagships/originals/rtx-sensor-mount-c222.webp",
+            "alt": "Detailed CAD view of a D455 sensor service mount and its attachment features",
+            "caption": "C222 service mount: the sensor and its attachment features in one view.",
+            "fit": "contain"
+          },
+          {
+            "src": "/projects/flagships/rtx-custom-arm-r36.webp",
+            "fullSrc": "/projects/flagships/originals/rtx-custom-arm-r36.webp",
+            "alt": "Custom curved arm geometry from the RTX AVC mechanical design study",
+            "caption": "R36: a custom arm geometry study developed for the platform.",
+            "fit": "contain"
+          }
         ],
         "figureLayout": "gallery"
       },
       {
         "id": "guard-iteration",
         "eyebrow": "Design iteration",
-        "title": "The guard changed as I worked through it.",
+        "title": "Keep the rim. Remove material below it.",
         "body": [
-          "I explored a raised rim with end webs and spoke braces, then kept an earlier segmented version for comparison. Seeing the two together makes the geometry changes easier to explain."
+          "The raised-rim revision removes material below the blade-height band, leaving full-height end webs and spoke braces. Its recorded CAD volume is about 34% lower than the preceding full-height version, with the mounting pad and holes retained.",
+          "The segmented concept below shows an earlier approach. The volume comparison is against the full-height predecessor, not the segmented concept."
         ],
         "figures": [
-          { "src": "/projects/flagships/rtx-guard-prototype.webp", "fullSrc": "/projects/flagships/originals/rtx-guard-prototype.webp", "alt": "Isometric CAD export of the current raised-rim propeller guard prototype", "caption": "Raised-rim guard geometry with end webs and spoke braces.", "fit": "contain" },
-          { "src": "/projects/flagships/rtx-guard-earlier-r34.webp", "fullSrc": "/projects/flagships/originals/rtx-guard-earlier-r34.webp", "alt": "Earlier segmented propeller guard candidate in CAD", "caption": "Earlier R34 segmented guard: an earlier take on the same packaging problem.", "fit": "contain" },
-          { "src": "/projects/flagships/rtx-guard-layout-d40.webp", "alt": "Plan view schematic of the nominal four-arm guard layout and static rotor envelopes", "caption": "D40 plan view: the guard layout around the four static rotor envelopes.", "fit": "contain" }
+          {
+            "src": "/projects/flagships/rtx-guard-earlier-r34.webp",
+            "fullSrc": "/projects/flagships/originals/rtx-guard-earlier-r34.webp",
+            "alt": "Earlier segmented propeller guard candidate in CAD",
+            "caption": "Earlier R34 segmented guard: an earlier take on the same packaging problem.",
+            "fit": "contain"
+          },
+          {
+            "src": "/projects/flagships/rtx-guard-prototype.webp",
+            "fullSrc": "/projects/flagships/originals/rtx-guard-prototype.webp",
+            "alt": "Isometric CAD export of the current raised-rim propeller guard prototype",
+            "caption": "Raised-rim guard geometry with end webs and spoke braces.",
+            "fit": "contain"
+          },
+          {
+            "src": "/projects/flagships/rtx-guard-layout-d40.webp",
+            "alt": "Plan view schematic of the nominal four-arm guard layout and static rotor envelopes",
+            "caption": "D40 plan view: the guard layout around the four static rotor envelopes.",
+            "fit": "contain"
+          }
         ],
         "figureLayout": "gallery"
+      },
+      {
+        "id": "current-work",
+        "eyebrow": "Where it stands",
+        "title": "The next steps.",
+        "body": [
+          "The arm and guard studies are CAD work. The guard record calls for checking actual motor and propeller fit, fastener access, and print orientation before physical testing."
+        ]
       }
     ],
-    "figures": []
+    "figures": [],
+    "headerImage": {
+      "src": "/projects/flagships/rtx-platform-r31.webp",
+      "alt": "Isometric CAD view of the RTX AVC quadrotor platform with propeller guards and integrated subsystems",
+      "caption": "Team assembly | CAD design review",
+      "fit": "contain",
+      "fullSrc": "/projects/flagships/originals/rtx-platform-r31.webp"
+    },
+    "storyLayout": "editorial"
   },
   {
     "order": 9,
@@ -146,7 +208,12 @@ export const recoveredProjects: Project[] = [
     "discipline": "Mechanical Systems / Motion / Enclosure Design",
     "year": "2026",
     "excerpt": "I work on the motion system and enclosure for our team's additive-manufacturing experiment designed for the International Space Station.",
-    "tags": ["SolidWorks", "Motion systems", "Enclosure design", "ANSYS"],
+    "tags": [
+      "SolidWorks",
+      "Motion systems",
+      "Enclosure design",
+      "ANSYS"
+    ],
     "imageUrl": "/projects/flagships/isame-motion-xy-2026-10.webp",
     "mediaAlt": "CAD assembly of ISAME X-Y motion rails, motors, lead screws, and central build hardware",
     "mediaCaption": "Motion-system design-review CAD: one view of the wider printer assembly.",
@@ -170,34 +237,55 @@ export const recoveredProjects: Project[] = [
         "eyebrow": "Motion systems",
         "title": "Rails, screws, and motors all have to fit around the stage.",
         "body": [
-          "I spend a lot of time on how the X-Y rails, lead screws, motors, and carriage sit together. The second view makes the Z-stage interfaces easier to pick out, then the full assembly shows how the axes meet."
+          "My ISAME work centers on motion systems and the enclosure. Rails, lead screws, motors, and mounting plates meet in the same assembly, so I work through their interfaces together. The opening image shows the X-Y layout; this view isolates the Z-stage interfaces."
         ],
         "figures": [
-          { "src": "/projects/flagships/isame-motion-xy-2026-10.webp", "alt": "Isometric CAD of the ISAME X-Y stage with two rails, lead screws, motors, and central carriage", "caption": "X-Y stage: paired rails and lead screws around the central carriage.", "fit": "contain" },
-          { "src": "/projects/flagships/isame-motion-z-2026-10.webp", "fullSrc": "/projects/flagships/originals/isame-motion-z-2026-10.webp", "alt": "Orthographic CAD view of the ISAME Z motion-stage assembly", "caption": "Z stage: a closer look at the vertical drive and mounting interfaces.", "fit": "contain" }
+          {
+            "src": "/projects/flagships/isame-motion-z-2026-10.webp",
+            "fullSrc": "/projects/flagships/originals/isame-motion-z-2026-10.webp",
+            "alt": "Orthographic CAD view of the ISAME Z motion-stage assembly",
+            "caption": "Z stage: a closer look at the vertical drive and mounting interfaces.",
+            "fit": "contain"
+          }
         ],
-        "figureLayout": "gallery"
+        "figureLayout": "wide"
       },
       {
         "id": "enclosure-structure",
         "eyebrow": "Enclosure",
-        "title": "The enclosure has to work with the machine inside it.",
+        "title": "Build the enclosure around the motion hardware.",
         "body": [
           "I treated the frame, base, and plates as working parts of the machine from the start. As the assembly developed, I revised side panels and mounting features around the motion hardware."
         ],
         "figures": [
-          { "src": "/projects/flagships/isame-enclosure-frame-2026-10.webp", "fullSrc": "/projects/flagships/originals/isame-enclosure-frame-2026-10.webp", "alt": "Isometric CAD of the ISAME enclosure frame and base plate", "caption": "Starting with the frame and base made the structural interfaces clear.", "fit": "contain" },
-          { "src": "/projects/flagships/isame-enclosure-plates-2026-10.webp", "alt": "CAD enclosure and plate assembly with side panels, top bracing, and corner interfaces", "caption": "Side plates and braces bring the enclosure into the assembly.", "fit": "contain" },
-          { "src": "/projects/flagships/isame-baseplate-exploded-2026-10.webp", "alt": "Exploded CAD view of layered ISAME base plates and support rails", "caption": "Exploded base-plate stack: the layers and support rails are visible separately.", "fit": "contain" }
+          {
+            "src": "/projects/flagships/isame-enclosure-frame-2026-10.webp",
+            "fullSrc": "/projects/flagships/originals/isame-enclosure-frame-2026-10.webp",
+            "alt": "Isometric CAD of the ISAME enclosure frame and base plate",
+            "caption": "Starting with the frame and base made the structural interfaces clear.",
+            "fit": "contain"
+          },
+          {
+            "src": "/projects/flagships/isame-enclosure-plates-2026-10.webp",
+            "alt": "CAD enclosure and plate assembly with side panels, top bracing, and corner interfaces",
+            "caption": "Side plates and braces bring the enclosure into the assembly.",
+            "fit": "contain"
+          },
+          {
+            "src": "/projects/flagships/isame-baseplate-exploded-2026-10.webp",
+            "alt": "Exploded CAD view of layered ISAME base plates and support rails",
+            "caption": "Exploded base-plate stack: the layers and support rails are visible separately.",
+            "fit": "contain"
+          }
         ],
         "figureLayout": "gallery"
       },
       {
         "id": "printer-head",
         "eyebrow": "Print head",
-        "title": "The print head brings the moving pieces together.",
+        "title": "Bring the head and motion hardware together.",
         "body": [
-          "I use the full assembly to think about how the print head, surrounding structure, and motion hardware meet. This design-review view pulls those parts together so the packaging is easier to see."
+          "The print-head assembly is team context for my motion and enclosure work. I review the structure around it alongside the motion hardware, where the parts share mounting space and assembly interfaces."
         ],
         "figure": {
           "src": "/projects/flagships/isame-printerhead-integration-2026-10.webp",
@@ -210,14 +298,29 @@ export const recoveredProjects: Project[] = [
       {
         "id": "analysis-evidence",
         "eyebrow": "Analysis",
-        "title": "I used simulations to look at heat and structure.",
+        "title": "Heat and structure in the design review.",
         "body": [
-          "The ANSYS plots show steady-state heat-bed runs with and without insulation, reporting maxima of 353.66 deg C and 358.87 deg C. I would check the model setup before treating them as a direct comparison. A separate static study maps enclosure deformation."
+          "The team's review material includes heat-bed studies with and without insulation, plus an enclosure deformation study. These are simulation outputs; the saved plots alone don't establish matching model conditions or a design improvement."
         ],
         "figures": [
-          { "src": "/projects/flagships/isame-thermal-no-insulator-2026-11.webp", "alt": "ANSYS steady-state thermal result for the ISAME heat bed without insulation", "caption": "Heat bed without insulation | ANSYS steady-state result | max 353.66 deg C.", "fit": "contain" },
-          { "src": "/projects/flagships/isame-thermal-insulator-2026-11.webp", "alt": "ANSYS steady-state thermal result for the ISAME heat bed with insulation", "caption": "Heat bed with insulation | ANSYS steady-state result | max 358.87 deg C.", "fit": "contain" },
-          { "src": "/projects/flagships/isame-enclosure-structural-static-2026-04.webp", "alt": "ANSYS static-structural total-deformation result on an ISAME enclosure component", "caption": "Enclosure static-structural result / 28 Apr 2026 / max deformation 0.000084931 m.", "fit": "contain" }
+          {
+            "src": "/projects/flagships/isame-thermal-no-insulator-2026-11.webp",
+            "alt": "ANSYS steady-state thermal result for the ISAME heat bed without insulation",
+            "caption": "Heat bed without insulation | ANSYS simulation",
+            "fit": "contain"
+          },
+          {
+            "src": "/projects/flagships/isame-thermal-insulator-2026-11.webp",
+            "alt": "ANSYS steady-state thermal result for the ISAME heat bed with insulation",
+            "caption": "Heat bed with insulation | ANSYS simulation",
+            "fit": "contain"
+          },
+          {
+            "src": "/projects/flagships/isame-enclosure-structural-static-2026-04.webp",
+            "alt": "ANSYS static-structural total-deformation result on an ISAME enclosure component",
+            "caption": "Enclosure static-structural result | ANSYS simulation",
+            "fit": "contain"
+          }
         ],
         "figureLayout": "gallery"
       },
@@ -229,13 +332,38 @@ export const recoveredProjects: Project[] = [
           "Lighting and camera mounts are smaller pieces of the same packaging job. I've been working through where they attach and how they sit alongside the printer's frame and moving hardware."
         ],
         "figures": [
-          { "src": "/projects/flagships/isame-lighting-layout-2026-10.webp", "alt": "ISAME enclosure CAD showing four proposed lighting positions and the print bed", "caption": "Lighting layout: four fixtures placed around the print bed.", "fit": "contain" },
-          { "src": "/projects/recovered/isame-corner-bracket.webp", "alt": "CAD rendering of an ISAME camera corner bracket", "caption": "A camera corner mount, one of the smaller interfaces in the enclosure.", "fit": "contain" }
+          {
+            "src": "/projects/flagships/isame-lighting-layout-2026-10.webp",
+            "alt": "ISAME enclosure CAD showing four proposed lighting positions and the print bed",
+            "caption": "Lighting layout: four fixtures placed around the print bed.",
+            "fit": "contain"
+          },
+          {
+            "src": "/projects/recovered/isame-corner-bracket.webp",
+            "alt": "CAD rendering of an ISAME camera corner bracket",
+            "caption": "A camera corner mount, one of the smaller interfaces in the enclosure.",
+            "fit": "contain"
+          }
         ],
         "figureLayout": "gallery"
+      },
+      {
+        "id": "current-work",
+        "eyebrow": "Where it stands",
+        "title": "The next steps.",
+        "body": [
+          "These views document the design-review stage. My work continues around the motion system, enclosure, and the interfaces between them."
+        ]
       }
     ],
-    "figures": []
+    "figures": [],
+    "headerImage": {
+      "src": "/projects/flagships/isame-motion-xy-2026-10.webp",
+      "alt": "CAD assembly of ISAME X-Y motion rails, motors, lead screws, and central build hardware",
+      "caption": "Team assembly | CAD design review",
+      "fit": "contain"
+    },
+    "storyLayout": "editorial"
   },
   {
     "order": 11,

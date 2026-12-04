@@ -46,7 +46,7 @@ export function ProjectMetricStrip({ metrics }: { metrics: ProjectMetric[] }) {
   );
 }
 
-export function ProjectStorySections({ sections }: { sections: ProjectStorySection[] }) {
+export function ProjectStorySections({ sections, editorial = false }: { sections: ProjectStorySection[]; editorial?: boolean }) {
   return (
     <div className="border-b border-zinc-800">
       {sections.map((section, index) => (
@@ -63,7 +63,7 @@ export function ProjectStorySections({ sections }: { sections: ProjectStorySecti
               </div>
               <div className={`grid gap-5 ${section.figureLayout === "gallery" || (section.figures?.length ?? 0) > 1 ? "md:grid-cols-2" : "grid-cols-1"} ${section.figureLayout === "wide" || section.figureLayout === "gallery" || (section.figures?.length ?? 0) > 1 ? "w-full" : section.figureSide === "left" ? "lg:order-1" : "lg:order-2"}`}>
                 {(section.figures ?? (section.figure ? [section.figure] : [])).map((figure) => (
-                  <figure key={figure.src} className={`overflow-hidden rounded-[24px] border border-zinc-700 ${figure.fit === "contain" ? "bg-zinc-100" : "bg-zinc-900"}`}>
+                  <figure key={figure.src} className={`${editorial && section.figures && section.figures.length % 2 === 1 && figure === section.figures.at(-1) ? "md:col-span-2" : ""} overflow-hidden rounded-[24px] border border-zinc-700 ${figure.fit === "contain" ? "bg-zinc-100" : "bg-zinc-900"}`}>
                     <div className={`relative ${section.figureLayout === "wide" && (section.figures?.length ?? 0) < 2 ? "aspect-[16/9]" : "aspect-[4/3]"}`}>
                     <ExpandableImage src={figure.src} fullSrc={figure.fullSrc} alt={figure.alt} caption={figure.caption} sizes="(max-width: 768px) 100vw, 50vw" imageClassName={figure.fit === "contain" ? "object-contain p-4 sm:p-6" : "object-cover"} />
                     </div>
