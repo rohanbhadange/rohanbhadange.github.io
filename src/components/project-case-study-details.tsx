@@ -73,11 +73,10 @@ export function ProjectStorySections({ sections, editorial = false }: { sections
               </div>
             </div>
           ) : (
-            <div className="container-shell grid gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] lg:gap-20">
+            <div className="container-shell grid gap-6 py-12 sm:py-16 lg:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] lg:gap-20">
               <div>
                 <p className="eyebrow">{section.eyebrow}</p>
-                <p className="mt-5 font-mono text-[10px] tracking-[.15em] text-zinc-600">{String(index + 1).padStart(2, "0")}</p>
-                <h2 className="mt-8 max-w-xl text-3xl font-medium tracking-[-.04em] text-zinc-50 sm:text-4xl">{section.title}</h2>
+                <h2 className="mt-4 max-w-xl text-3xl font-medium tracking-[-.04em] text-zinc-50 sm:text-4xl">{section.title}</h2>
               </div>
               <div>
                 <div className="max-w-3xl space-y-5">

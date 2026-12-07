@@ -24,7 +24,7 @@ export function ProjectGrid({ projects, headingLevel = 2 }: { projects: Project[
                 <ProjectMedia project={project} priority={index === 0} className="h-full w-full" />
               </div>
               <div className={`flex flex-1 flex-col p-5 sm:p-6 ${project.featured ? "sm:p-7" : ""}`}>
-                <p className="font-mono text-xs uppercase tracking-wider text-cyan-200">{project.featured ? "Flagship case study" : project.discipline}</p>
+                <p className="font-mono text-xs uppercase tracking-wider text-cyan-200">{project.featured ? "Featured project" : project.discipline}</p>
                 <Heading className={`${project.featured ? "mt-3 text-2xl sm:text-3xl" : "mt-3 text-xl"} font-medium leading-tight tracking-tight`}>
                   {project.title}
                 </Heading>

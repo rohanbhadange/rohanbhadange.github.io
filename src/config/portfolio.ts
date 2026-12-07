@@ -313,7 +313,7 @@ export const portfolio = {
     eyebrow: "About",
     title: "More About Me",
     previewTitle: "Hi!",
-    previewBody: "My name is Rohan Bhadange, and I’m currently going into my junior year as a Mechanical Engineering and Computer Science student. Explore my full profile to learn more.",
+    previewBody: "Hi! I’m Rohan, a Mechanical Engineering and Computer Science student at Virginia Tech. I’ve had a lot of fun working on projects and getting involved in robotics and other things around campus. Here’s a little more about me.",
     introTitle: "",
     introBody: [
       "Hi! My name is Rohan Bhadange, and I am a student studying Mechanical Engineering and Computer Science at Virginia Tech. I’ve had a lot of fun over the last couple of years as a student, working on exciting projects and developing my interests outside the classroom.",
@@ -371,9 +371,9 @@ export const portfolio = {
   projects: {
     eyebrow: "Engineering Projects",
     title: "A few projects I've worked on.",
-    intro: "I like getting into the details: how a part fits, what the model says, and what it takes to make the whole system work.",
+    intro: "Here are some of the projects I’ve worked on. I hope you have fun checking them out, and feel free to reach out if you have any questions!",
     previewTitle: "RTX AVC + ISAME",
-    previewIntro: "Two big mechanical projects: an autonomous drone for competition, and a printer designed for an experiment in space.",
+    previewIntro: "Lately, I’ve been spending a lot of time on our competition drone and a printer experiment designed for the International Space Station. Take a look.",
     model: {
       modelUrl: "/models/scout-mini.glb",
       posterUrl: "/media/scout-poster.png",
@@ -887,7 +887,7 @@ export const portfolio = {
   },
   gallery: {
     eyebrow: "Field Notes",
-    title: "Experiments, details, and the work around the work.",
+    title: "A few more things I’ve worked on.",
     intro: loremShort,
     items: [
       { id: "field-cad", src: "/media/cad-assembly.svg", alt: "Exploded engineering assembly placeholder", caption: "Assembly study", aspectRatio: "4/5" },
@@ -977,7 +977,7 @@ export const portfolio = {
   contact: {
     eyebrow: "Contact",
     title: "Let’s Talk",
-    body: "If you have any questions or want to get in touch let me know!",
+    body: "Got a question or want to talk about a project? Send me a message!",
     emailLabel: "Send an email",
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/rohan-bhadange-696a35235/" },

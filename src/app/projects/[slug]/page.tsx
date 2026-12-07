@@ -25,7 +25,7 @@ function ProjectIntroSection({ heading, paragraphs, media }: { heading: string; 
   const mediaOnLeft = media?.side === "left";
   if (!media) {
     return (
-      <section className="section-space border-b border-zinc-800">
+      <section className="py-12 border-b border-zinc-800 sm:py-16">
         <div className="container-shell grid gap-10 lg:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] lg:gap-20">
           <h2 className="max-w-xl text-3xl font-medium tracking-[-.04em] text-zinc-50 sm:text-4xl">{heading}</h2>
           <div className="max-w-3xl space-y-6">

@@ -115,10 +115,10 @@ export const recoveredProjects: Project[] = [
       },
       {
         "id": "current-work",
-        "eyebrow": "Where it stands",
-        "title": "The next steps.",
+        "eyebrow": "Still in progress",
+        "title": "The guard still needs a fit check.",
         "body": [
-          "The arm and guard studies are CAD work. The guard record calls for checking actual motor and propeller fit, fastener access, and print orientation before physical testing."
+          "Before we print it, we need to check the fit around the motors and propellers, make sure the fasteners are accessible, and choose a print orientation."
         ]
       }
     ],
@@ -138,7 +138,7 @@ export const recoveredProjects: Project[] = [
     "title": "Gripper Linkage Development",
     "discipline": "Mechanism Design / CAD Verification",
     "year": "2026",
-    "excerpt": "A servo-to-carriage linkage developed from measured interfaces, then checked through native geometry, exports, and motion sweeps.",
+    "excerpt": "I designed a servo-to-carriage linkage from measured interfaces, then checked the CAD exports and motion sweeps.",
     "tags": [
       "SolidWorks",
       "Linkages",
@@ -312,7 +312,7 @@ export const recoveredProjects: Project[] = [
         "eyebrow": "Analysis",
         "title": "Heat and structure in the design review.",
         "body": [
-          "The team's review material includes heat-bed studies with and without insulation, plus an enclosure deformation study. These are simulation outputs; the saved plots alone don't establish matching model conditions or a design improvement."
+          "Our design reviews included heat-bed simulations with and without insulation, plus a structural study of the enclosure."
         ],
         "figures": [
           {
@@ -361,10 +361,10 @@ export const recoveredProjects: Project[] = [
       },
       {
         "id": "current-work",
-        "eyebrow": "Where it stands",
-        "title": "The next steps.",
+        "eyebrow": "Still in progress",
+        "title": "I’m still working through the assembly.",
         "body": [
-          "These views document the design-review stage. My work continues around the motion system, enclosure, and the interfaces between them."
+          "I’m still working through the motion system, enclosure, and the interfaces between them."
         ]
       }
     ],
@@ -383,7 +383,7 @@ export const recoveredProjects: Project[] = [
     "title": "PEGDA Tooling and Diffusion",
     "discipline": "Microfluidics / Tooling / Numerical Modeling",
     "year": "2026",
-    "excerpt": "A parameterized casting and assay fixture paired with a reproducible planar diffusion model and retained numerical checks.",
+    "excerpt": "I designed a casting fixture and modeled how dye spreads through the assay over time.",
     "tags": [
       "SolidWorks",
       "Microfluidics",
@@ -459,7 +459,7 @@ export const recoveredProjects: Project[] = [
     "title": "Cycloidal Actuator",
     "discipline": "Robotics / Precision Mechanism Design",
     "year": "2026",
-    "excerpt": "A dual-disk cycloidal reducer study connecting equation-driven profiles, bearing and shaft interfaces, native CAD, and numerical clearance.",
+    "excerpt": "I built a cycloidal reducer in CAD and checked its gear profiles, shaft interfaces, and clearances.",
     "tags": [
       "SolidWorks",
       "Cycloidal reduction",
@@ -535,7 +535,7 @@ export const recoveredProjects: Project[] = [
     "title": "Ball-on-Plate Controls",
     "discipline": "Controls / MATLAB Simulation",
     "year": "2026",
-    "excerpt": "A deterministic ball-on-plate simulator that makes tracking, estimation, actuation limits, and coordinated corner motion visible.",
+    "excerpt": "I built a ball-on-plate simulator to test tracking, state estimation, and actuator limits.",
     "tags": [
       "MATLAB",
       "PID",
@@ -583,7 +583,7 @@ export const recoveredProjects: Project[] = [
     "title": "Modal Analysis and Correlation",
     "discipline": "Finite Element Analysis / Experimental Methods",
     "year": "2026",
-    "excerpt": "A free-free plate model compared with impact-test data through mode shapes, frequency-response processing, and a signed nine-point MAC.",
+    "excerpt": "I compared a plate’s simulated mode shapes with impact-test data and checked their correlation across nine points.",
     "tags": [
       "SolidWorks Simulation",
       "MATLAB",
@@ -652,7 +652,7 @@ export const recoveredProjects: Project[] = [
     "title": "Nudge Desktop Companion",
     "discipline": "Software / AI Tools",
     "year": "2026",
-    "excerpt": "A Windows companion that connects push-to-talk, screen context, spoken responses, and a cursor buddy.",
+    "excerpt": "I built a Windows helper that can see the active app, answer out loud, and follow the cursor around.",
     "tags": [
       "C#",
       "WPF",
@@ -707,7 +707,7 @@ export const recoveredProjects: Project[] = [
     "title": "arXiv Expert",
     "discipline": "Software / AI Tools",
     "year": "2026",
-    "excerpt": "A persistent paper library and research assistant with incremental ingestion, scoped retrieval, and named conversations.",
+    "excerpt": "I built a paper library where I can collect research and ask questions across selected papers.",
     "tags": [
       "Python",
       "Retrieval",
