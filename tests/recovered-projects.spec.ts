@@ -24,6 +24,36 @@ for (const project of recoveredProjects) {
   });
 }
 
+test("cycloidal actuator shows its Desmos motion clip with accessible playback", async ({ page }) => {
+  await page.goto("/projects/cycloidal-actuator/", { waitUntil: "domcontentloaded" });
+  const motion = page.locator("#profile-motion");
+  await expect(motion.getByRole("heading", { name: "Watch the profile move." })).toBeVisible();
+  const video = motion.getByLabel("Desmos animation showing cycloidal tooth profiles moving around a ring of pins");
+  await expect(video).toHaveAttribute("controls", "");
+  await expect(video).toHaveAttribute("preload", "none");
+  await expect(video).toHaveAttribute("poster", "/media/projects/cycloidal-actuator/cycloidal-motion-poster.jpg");
+  await expect(video.locator("source")).toHaveAttribute("src", "/media/projects/cycloidal-actuator/cycloidal-motion.mp4");
+  await expect(motion.getByText(/profile motion around the pin ring/i)).toBeVisible();
+  const playback = await video.evaluate(async (element) => {
+    const clip = element as HTMLVideoElement;
+    clip.muted = true;
+    clip.load();
+    await new Promise<void>((resolve, reject) => {
+      const timer = window.setTimeout(() => reject(new Error("Video metadata did not load")), 15_000);
+      clip.addEventListener("loadedmetadata", () => { window.clearTimeout(timer); resolve(); }, { once: true });
+      clip.addEventListener("error", () => { window.clearTimeout(timer); reject(new Error("Video failed to load")); }, { once: true });
+    });
+    await clip.play();
+    await new Promise((resolve) => window.setTimeout(resolve, 500));
+    clip.pause();
+    return { duration: clip.duration, width: clip.videoWidth, height: clip.videoHeight, currentTime: clip.currentTime };
+  });
+  expect(playback.duration).toBeGreaterThan(25);
+  expect(playback.width).toBeGreaterThanOrEqual(1600);
+  expect(playback.height).toBe(584);
+  expect(playback.currentTime).toBeGreaterThan(0);
+});
+
 test("project index discovers and opens the recovered work", async ({ page }) => {
   // This journey renders the index, a case study, and the index again.
   test.setTimeout(90_000);

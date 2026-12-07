@@ -11,7 +11,27 @@ createServer((req, res) => {
     if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
     if (statSync(file).isDirectory()) file = resolve(file, "index.html");
     const stat = statSync(file);
-    res.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream", "Content-Length": stat.size });
+    const contentType = types[extname(file)] ?? "application/octet-stream";
+    const range = req.headers.range;
+    const match = range ? /^bytes=(\d*)-(\d*)$/.exec(range) : null;
+    if (match) {
+      const start = match[1] ? Number(match[1]) : Math.max(0, stat.size - Number(match[2]));
+      const end = match[2] ? Math.min(Number(match[2]), stat.size - 1) : stat.size - 1;
+      if (start > end || start >= stat.size) {
+        res.writeHead(416, { "Content-Range": `bytes */${stat.size}` }).end();
+        return;
+      }
+      res.writeHead(206, {
+        "Content-Type": contentType,
+        "Accept-Ranges": "bytes",
+        "Content-Range": `bytes ${start}-${end}/${stat.size}`,
+        "Content-Length": end - start + 1,
+      });
+      if (req.method === "HEAD") res.end();
+      else createReadStream(file, { start, end }).on("error", () => res.destroy()).pipe(res);
+      return;
+    }
+    res.writeHead(200, { "Content-Type": contentType, "Accept-Ranges": "bytes", "Content-Length": stat.size });
     if (req.method === "HEAD") res.end();
     else createReadStream(file).on("error", () => res.destroy()).pipe(res);
   } catch {

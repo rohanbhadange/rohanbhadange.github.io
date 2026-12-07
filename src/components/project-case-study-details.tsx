@@ -51,7 +51,7 @@ export function ProjectStorySections({ sections, editorial = false }: { sections
     <div className="border-b border-zinc-800">
       {sections.map((section, index) => (
         <section id={section.id} key={`${section.eyebrow}-${section.title}`} className={`scroll-mt-28 ${index > 0 ? "border-t border-zinc-800" : ""}`}>
-          {(section.figure || section.figures?.length) ? (
+          {(section.figure || section.figures?.length || section.video) ? (
             <div className={`container-shell gap-10 py-16 sm:py-20 ${section.figureLayout === "wide" || section.figureLayout === "gallery" || (section.figures?.length ?? 0) > 1 ? "flex flex-col" : "grid lg:grid-cols-[.92fr_1.08fr] lg:items-start lg:gap-16"}`}>
               <div className={section.figureLayout === "wide" || section.figureLayout === "gallery" || (section.figures?.length ?? 0) > 1 ? "max-w-3xl" : section.figureSide === "left" ? "lg:order-2" : "lg:order-1"}>
                 <p className="eyebrow">{section.eyebrow}</p>
@@ -62,10 +62,27 @@ export function ProjectStorySections({ sections, editorial = false }: { sections
                 <TechnicalEvidence section={section} />
               </div>
               <div className={`grid gap-5 ${section.figureLayout === "gallery" || (section.figures?.length ?? 0) > 1 ? "md:grid-cols-2" : "grid-cols-1"} ${section.figureLayout === "wide" || section.figureLayout === "gallery" || (section.figures?.length ?? 0) > 1 ? "w-full" : section.figureSide === "left" ? "lg:order-1" : "lg:order-2"}`}>
-                {(section.figures ?? (section.figure ? [section.figure] : [])).map((figure) => (
+                {section.video ? (
+                  <figure className="overflow-hidden rounded-[24px] border border-zinc-700 bg-zinc-950">
+                    <video
+                      className="block h-auto w-full bg-zinc-950"
+                      width={1600}
+                      height={584}
+                      controls
+                      playsInline
+                      preload="none"
+                      poster={section.video.poster}
+                      aria-label={section.video.alt}
+                    >
+                      <source src={section.video.src} type="video/mp4" />
+                      Your browser does not support embedded video.
+                    </video>
+                    <figcaption className="border-t border-zinc-700 bg-zinc-950 px-4 py-3 text-sm leading-6 text-zinc-300">{section.video.caption}</figcaption>
+                  </figure>
+                ) : (section.figures ?? (section.figure ? [section.figure] : [])).map((figure) => (
                   <figure key={figure.src} className={`${editorial && section.figures && section.figures.length % 2 === 1 && figure === section.figures.at(-1) ? "md:col-span-2" : ""} overflow-hidden rounded-[24px] border border-zinc-700 ${figure.fit === "contain" ? "bg-zinc-100" : "bg-zinc-900"}`}>
                     <div className={`relative ${section.figureLayout === "wide" && (section.figures?.length ?? 0) < 2 ? "aspect-[16/9]" : "aspect-[4/3]"}`}>
-                    <ExpandableImage src={figure.src} fullSrc={figure.fullSrc} alt={figure.alt} caption={figure.caption} sizes="(max-width: 768px) 100vw, 50vw" imageClassName={figure.fit === "contain" ? "object-contain p-4 sm:p-6" : "object-cover"} />
+                      <ExpandableImage src={figure.src} fullSrc={figure.fullSrc} alt={figure.alt} caption={figure.caption} sizes="(max-width: 768px) 100vw, 50vw" imageClassName={figure.fit === "contain" ? "object-contain p-4 sm:p-6" : "object-cover"} />
                     </div>
                     <figcaption className="border-t border-zinc-700 bg-zinc-950 px-4 py-3 text-sm leading-6 text-zinc-300">{figure.caption}</figcaption>
                   </figure>

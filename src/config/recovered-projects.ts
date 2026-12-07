@@ -525,6 +525,21 @@ export const recoveredProjects: Project[] = [
           "fit": "contain"
         },
         "figureSide": "left"
+      },
+      {
+        "id": "profile-motion",
+        "eyebrow": "Motion",
+        "title": "Watch the profile move.",
+        "body": [
+          "I used Desmos to watch the tooth profile move around the pins. It makes the geometry easier to follow than a static CAD view; a driven motion study in SolidWorks is still a separate step."
+        ],
+        "figureLayout": "wide",
+        "video": {
+          "src": "/media/projects/cycloidal-actuator/cycloidal-motion.mp4",
+          "poster": "/media/projects/cycloidal-actuator/cycloidal-motion-poster.jpg",
+          "alt": "Desmos animation showing cycloidal tooth profiles moving around a ring of pins",
+          "caption": "Desmos animation · profile motion around the pin ring"
+        }
       }
     ],
     "figures": []

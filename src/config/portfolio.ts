@@ -67,6 +67,13 @@ export interface ProjectMetric {
   detail: string;
 }
 
+export interface ProjectVideoAsset {
+  src: string;
+  poster: string;
+  alt: string;
+  caption: string;
+}
+
 export interface ProjectStorySection {
   id?: string;
   eyebrow: string;
@@ -74,6 +81,7 @@ export interface ProjectStorySection {
   body: string[];
   figure?: ProjectFigure;
   figures?: ProjectFigure[];
+  video?: ProjectVideoAsset;
   figureSide?: "left" | "right";
   figureLayout?: "split" | "wide" | "gallery";
   equations?: { label: string; expression: string }[];
