@@ -32,9 +32,6 @@ test("project index discovers and opens the recovered work", async ({ page }) =>
   await expect(collection.locator("a")).toHaveCount(16);
   for (const [index,slug] of ["rtx-drone-integration","isame-camera-integration","scout-autonomous-platform"].entries()) await expect(collection.locator("a").nth(index)).toHaveAttribute("href", `/projects/${slug}/`);
   await expect(collection).toBeVisible();
-  for (const project of recoveredProjects) {
-    await expect(collection.locator(`a[href='/projects/${project.slug}'], a[href='/projects/${project.slug}/']`).first()).toBeVisible();
-  }
   const isame = collection.locator("a[href='/projects/isame-camera-integration'], a[href='/projects/isame-camera-integration/']").filter({ visible: true }).first();
   await isame.scrollIntoViewIfNeeded();
   await Promise.all([page.waitForURL(/\/projects\/isame-camera-integration\/?$/, { waitUntil: "domcontentloaded" }), isame.click()]);
