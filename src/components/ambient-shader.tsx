@@ -591,7 +591,7 @@ export function AmbientShader({ className }: { className?: string }) {
         display: "block",
         width: "100vw",
         height: "100vh",
-        opacity: 0.1,
+        opacity: 1,
         pointerEvents: "none",
         zIndex: 0,
       }}

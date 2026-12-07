@@ -294,8 +294,8 @@ export const portfolio = {
   hero: {
     eyebrow: "",
     headline: "Rohan Bhadange",
-    subheading: "I study mechanical engineering and computer science at Virginia Tech. I like work that moves between CAD, code, analysis, and hardware.",
-    primaryCta: "Explore RTX AVC + ISAME",
+    subheading: "Thanks for checking out my portfolio. Whether you're a recruiter, fellow engineer, friend, or stranger, I hope you enjoy.",
+    primaryCta: "Explore projects",
     secondaryCta: "About the engineer",
     model: {
       modelUrl: "/models/humanoid-clean.glb",
@@ -447,7 +447,7 @@ export const portfolio = {
         imageUrl: "/media/scout-poster.png",
         posterUrl: "/media/scout-poster.png",
         mediaAlt: "Scout autonomous robotic platform",
-        featured: false,
+        featured: true, featuredRank: 3,
         size: "standard",
         overviewHeading: "Social perception",
         overview: [
@@ -671,7 +671,7 @@ export const portfolio = {
         mediaAlt: "Center-plane static pressure contour through a ninety-degree pipe elbow",
         mediaFit: "contain",
         featured: false,
-        size: "wide",
+        size: "standard",
         overviewHeading: "Test the simplified model",
         overview: [
           "This controlled internal-flow study compared a standard one-dimensional pressure-loss calculation against a full 3D CFD simulation of turbulent flow through a smooth 90-degree elbow.",

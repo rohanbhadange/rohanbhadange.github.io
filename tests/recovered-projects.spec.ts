@@ -55,7 +55,7 @@ test("ISAME foregrounds motion systems, enclosure, and analysis evidence", async
   await expect(page.getByRole("heading", { name: "Build the enclosure around the motion hardware." })).toBeAttached();
   await expect(page.getByRole("heading", { name: "Bring the head and motion hardware together." })).toBeAttached();
   await expect(page.getByRole("heading", { name: "Heat and structure in the design review." })).toBeAttached();
-  await expect(page.locator("#motion-systems figure button img")).toHaveCount(1);
+  await expect(page.locator("#motion-systems figure button img")).toHaveCount(2);
   await expect(page.locator("#analysis-evidence figure button img")).toHaveCount(3);
   await expect(page.locator("nav[aria-label='Project sections'] a[href='#enclosure-structure']")).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Project sections" })).toHaveCSS("position", "sticky");
@@ -64,7 +64,37 @@ test("ISAME foregrounds motion systems, enclosure, and analysis evidence", async
 });
 
 test("Clicky resolves to Nudge",async({page})=>{await page.goto('/projects/engineering-clicky/');await expect(page).toHaveURL(/nudge-desktop-companion\/?$/);});
-test("homepage leads with RTX AVC and ISAME",async({page})=>{await page.goto('/');const cards=page.locator('#projects-preview .project-card');await expect(cards).toHaveCount(2);for(const [i,slug] of ['rtx-drone-integration','isame-camera-integration'].entries()) await expect(cards.nth(i)).toHaveAttribute('href',`/projects/${slug}/`);});
+test("homepage features the three highlighted projects",async({page})=>{await page.goto('/');const cards=page.locator('#projects-preview .project-card');await expect(cards).toHaveCount(3);for(const [i,slug] of ['rtx-drone-integration','isame-camera-integration','scout-autonomous-platform'].entries()) await expect(cards.nth(i)).toHaveAttribute('href',`/projects/${slug}/`);});
+
+test("Nudge buddy follows pointer movement inside its product preview", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile", "The demo cursor follows a mouse; touch layouts are checked for overflow above.");
+  await page.goto("/projects/nudge-desktop-companion/", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("navigation", { name: "Primary navigation" })).toHaveCount(0);
+  const preview = page.locator("[aria-label^='Interactive Nudge preview']");
+  await preview.scrollIntoViewIfNeeded();
+  const bounds = await preview.boundingBox();
+  expect(bounds).not.toBeNull();
+  await page.mouse.move(bounds!.x + 80, bounds!.y + 80);
+  const buddy = page.locator(".nudge-cursor-buddy");
+  await expect(buddy).toBeVisible();
+  const firstLeft = await buddy.evaluate((element) => Number.parseFloat((element as HTMLElement).style.left));
+  await page.mouse.move(bounds!.x + 220, bounds!.y + 150);
+  await page.waitForTimeout(100);
+  const secondLeft = await buddy.evaluate((element) => Number.parseFloat((element as HTMLElement).style.left));
+  expect(secondLeft).toBeGreaterThan(firstLeft + 50);
+  await page.mouse.move(bounds!.x + bounds!.width + 10, bounds!.y + 80);
+  await expect(buddy).toHaveCount(0);
+});
+
+test("arXiv preview switches modes and reveals labeled example copy", async ({ page }) => {
+  await page.goto("/projects/arxiv-expert/", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("navigation", { name: "Primary navigation" })).toHaveCount(0);
+  const experiment = page.getByRole("button", { name: "Experiment Designer" });
+  await experiment.click();
+  await expect(experiment).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Example" }).click();
+  await expect(page.getByText(/Example prompt: Use these papers to frame an experiment/)).toBeVisible();
+});
 
 test("flagship images open at original resolution for interview inspection", async ({ page }) => {
   await page.goto("/projects/rtx-drone-integration/", { waitUntil: "domcontentloaded" });

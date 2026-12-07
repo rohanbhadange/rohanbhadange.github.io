@@ -246,6 +246,12 @@ export const recoveredProjects: Project[] = [
             "alt": "Orthographic CAD view of the ISAME Z motion-stage assembly",
             "caption": "Z stage: a closer look at the vertical drive and mounting interfaces.",
             "fit": "contain"
+          },
+          {
+            "src": "/projects/flagships/isame-z-motion-nov17.webp",
+            "alt": "November 17 CAD close-up of the ISAME Z-axis lead screws, motor, rail, and stage interfaces",
+            "caption": "November 17 review: the Z-axis drive, rails, and carriage interfaces in the full assembly.",
+            "fit": "contain"
           }
         ],
         "figureLayout": "wide"
@@ -269,6 +275,12 @@ export const recoveredProjects: Project[] = [
             "src": "/projects/flagships/isame-enclosure-plates-2026-10.webp",
             "alt": "CAD enclosure and plate assembly with side panels, top bracing, and corner interfaces",
             "caption": "Side plates and braces bring the enclosure into the assembly.",
+            "fit": "contain"
+          },
+          {
+            "src": "/projects/flagships/isame-enclosure-nov10.webp",
+            "alt": "November CAD view of ISAME enclosure with panels, frame, and base",
+            "caption": "November 10 mechanical meeting: enclosure frame, plates, and base.",
             "fit": "contain"
           },
           {
@@ -647,8 +659,8 @@ export const recoveredProjects: Project[] = [
       "Voice interfaces",
       "Desktop software"
     ],
-    "imageUrl": "/projects/recovered/nudge-architecture.svg",
-    "mediaAlt": "Nudge Desktop Companion architecture illustration",
+    "imageUrl": "/projects/recovered/engineering-clicky.webp",
+    "mediaAlt": "Nudge desktop interface checkpoint",
     "mediaFit": "contain",
     "featured": false,
     "size": "standard",

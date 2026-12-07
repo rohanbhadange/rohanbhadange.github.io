@@ -1,3 +1,4 @@
+import { ProjectDemo } from "@/components/project-demo";
 import type { Metadata } from "next";
 /* eslint-disable @next/next/no-html-link-for-pages -- Force stable full-document navigation for static GitHub Pages routes. */
 import { ArrowLeft } from "lucide-react";
@@ -62,7 +63,7 @@ function ProjectIntroSection({ heading, paragraphs, media }: { heading: string; 
 }
 
 function ProjectSectionNav({ project }: { project: ReturnType<typeof getProject> }) {
-  if (!project?.featured || !project.storySections?.length) return null;
+  if (!project || !["rtx-drone-integration", "isame-camera-integration"].includes(project.slug) || !project.storySections?.length) return null;
   const links = [
     { href: "#project-overview", label: "Overview" },
     ...project.storySections.filter((section) => section.id).map((section) => ({ href: `#${section.id}`, label: section.eyebrow })),
@@ -152,6 +153,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       ) : null}
+
+      {project.slug === "nudge-desktop-companion" ? <ProjectDemo kind="nudge" /> : project.slug === "arxiv-expert" ? <ProjectDemo kind="arxiv" /> : null}
 
       {project.explodedView ? <ScoutExplodedAssembly config={project.explodedView} /> : null}
       {project.metrics?.length ? <ProjectMetricStrip metrics={project.metrics} /> : null}
